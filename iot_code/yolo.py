@@ -15,8 +15,9 @@ def test_esp32_connectivity():
     except requests.RequestException as e:
         print(f"[ERRO] {time.strftime('%Y-%m-%d %H:%M:%S')} - Falha ao conectar ao ESP32 ({ESP32_IP}): {e}")
         return False
+    
 # === YOLO ===
-model = YOLO("yolo11n.pt")
+model = YOLO("yolov8n.pt")
 
 # === Inicialização da câmera ===
 camera_index = 0
