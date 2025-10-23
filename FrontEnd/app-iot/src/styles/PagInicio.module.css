@@ -1,0 +1,40 @@
+.page {
+    width: 100vw;
+    height: 100vh;
+    background-image: url('../assets/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    color: rgb(116, 216, 255);
+    font-size: 19px;
+    gap: 15px;
+}
+
+.button-start {
+    padding: 20px 50px;
+    background-color: transparent;
+    border: 1px solid rgb(116, 216, 255);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 17.5px;
+    border-radius: 20px;
+    color: rgb(116, 216, 255);
+    width: fit-content;
+}
+
+.button-start:hover {
+    background-color: rgb(116, 216, 255);
+    transition: 0.5s;
+    color: rgb(24, 57, 70);
+}

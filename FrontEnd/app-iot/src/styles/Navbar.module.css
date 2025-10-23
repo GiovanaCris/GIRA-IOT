@@ -1,0 +1,25 @@
+.nav_container {
+    background-color: rgb(116, 216, 255);
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lista {
+    display: flex;
+    list-style: none;
+    gap: 220px;
+}
+
+.link {
+    text-decoration: none;
+    color: black;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+}
+
+.link:hover{
+    font-weight: 600;
+    transition: 0.1s;
+}
