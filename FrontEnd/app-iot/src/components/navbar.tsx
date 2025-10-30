@@ -6,13 +6,13 @@ export function Navbar() {
         <nav className={nav.nav_container}>
             <ul className={nav.lista}>
                 <li>
-                    <Link to="home" className={nav.link}>Sensores</Link>
+                    <Link to="sensores" className={nav.link}>Sensores</Link>
                 </li>
                 <li>
-                    <Link to="login" className={nav.link}>Ambientes</Link>
+                    <Link to="ambiente" className={nav.link}>Ambientes</Link>
                 </li>
                 <li>
-                    <Link to="sobre_nos" className={nav.link}>Históricos</Link>
+                    <Link to="historico" className={nav.link}>Históricos</Link>
                 </li>
             </ul>
         </nav>

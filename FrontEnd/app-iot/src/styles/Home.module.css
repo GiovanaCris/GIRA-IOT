@@ -1,42 +1,54 @@
 .home {
-    /* Ocupa toda a altura da tela (se necessário) */
-    min-height: 100vh; 
+    min-height: 89vh;
     display: flex;
-    justify-content: center; /* Centraliza horizontalmente */
-    align-items: center; /* Centraliza verticalmente */
+    justify-content: center;
+    align-items: center;
+}
+
+.content_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  width: 120px;
+  height: 120px;
+  object-fit: contain; 
 }
 
 .content_buttons {
-    display: flex; 
-    gap: 20px; 
+    display: flex;
+    gap: 80px;
     padding: 20px;
 }
 
 .temp_button,
 .id_button,
 .identify_people {
-    width: 200px; 
+    width: 200px;
     height: 200px;
     padding: 20px;
 
-    background-color: #ffffff; 
-    border-radius: 8px; 
+    background-color: #ffffff;
+    border-radius: 8px;
     cursor: pointer;
     text-align: center;
-    
-    border: 1px solid rgb(0, 12, 122); 
-    box-shadow: 0 1px 8px #bac1ff; 
-    
+
+    border: 1px solid rgb(0, 12, 122);
+    box-shadow: 0 1px 8px #bac1ff;
+
     /* Estilo de texto */
     font-size: 1.1em;
     font-weight: 500;
-    color: #4a4a4a;
-    
+    color: #001f58;
+
     /* Centralizar o texto dentro do botão (Flexbox) */
     display: flex;
     justify-content: center;
     align-items: center;
-    
+
     /* Efeito de transição suave */
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
@@ -47,7 +59,7 @@
 .temp_button:hover,
 .id_button:hover,
 .identify_people:hover {
-    transform: translateY(-5px); /* Levanta o card */
-    box-shadow: 0 10px 20px rgba(224, 176, 211, 0.5); /* Sombra mais colorida/forte */
-    border-color: #d158af; /* Borda mais escura no hover (opcional) */
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgb(179, 176, 224);
+    border-color: #0d439488;
 }
