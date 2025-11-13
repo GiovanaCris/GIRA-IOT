@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+.footerComponent {
+  bottom: 0;
+  width: auto;
+  background-color: #fff;
+  border-top: 1px solid #ccc;
+  padding-top: 0.75rem;
+  padding-left: 1.25rem;
+  z-index: 50;
+  font-family: 'Montserrat', sans-serif;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  padding-bottom: 1rem;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.divider {
+  width: 1px;
+  height: 1.5rem;
+  background-color: #666;
+  margin: 0 1.5rem;
+}

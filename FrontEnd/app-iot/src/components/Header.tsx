@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import styles from '../styles/Header.module.css';
 import logo from '../assets/logo.png';
 // import { Link } from 'react-router-dom';
@@ -6,7 +7,9 @@ export function Header() {
     return (
         <header className={styles.container}>
             <div className={styles.content_header}>
-                <img className={styles.logo} src={logo}/>
+                <Link to="/app/home">
+                    <img className={styles.logo} src={logo} />
+                </Link>
                 {/* <nav className={styles.navegacao_header}>
                     <ul className={styles.lista}>
                         <li>

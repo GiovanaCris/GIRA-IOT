@@ -1,6 +1,6 @@
 import { Header } from "../components/Header";
 import { Outlet } from "react-router-dom";
-// import { Footer } from "../Componentes/Footer";
+import { Footer } from "../components/Footer";
 import React from "react";
 import { Navbar } from "../components/navbar";
 
@@ -10,7 +10,7 @@ export const Inicial: React.FC = () => {
       <Header />
       <Navbar />
       <Outlet />
-      {/* <Footer /> */}
+      <Footer />
     </>
   );
 };
