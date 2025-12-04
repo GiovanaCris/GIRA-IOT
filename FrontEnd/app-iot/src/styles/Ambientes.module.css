@@ -3,12 +3,99 @@
   color: #fff;
   background: linear-gradient(135deg, #007bc0, #18837e);
   min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
 }
 
+/* Cabeçalho / header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+}
+
+/* Botão do Google Sheet */
+.sheetButton {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #00c853;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease,
+    background 0.2s ease;
+}
+
+.sheetButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  background: #00e05f;
+}
+
+/* Seção de histórico */
+.historySection h2 {
+  margin-bottom: 1rem;
+}
+
+/* Wrapper da tabela */
+.historyTableWrapper {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+  overflow-x: auto;
+}
+
+/* Tabela de histórico */
+.historyTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.historyTable th,
+.historyTable td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+
+.historyTable th {
+  width: 260px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.historyTable td {
+  background: rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Zebra striping nas linhas */
+.historyTable tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+/* InfoBox antigo ainda, caso use em outro lugar */
 .infoBox {
   background: rgba(255, 255, 255, 0.1);
   margin: 1rem 0;
   padding: 1rem;
   border-radius: 12px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }

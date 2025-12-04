@@ -17,8 +17,17 @@ interface AccessData {
   peopleCount: number;
 }
 
+interface StatusResponse {
+  detected_people: string[];
+  people_count: number;
+  has_presence: boolean;
+  last_rfid: string;
+}
+
 export function ControleAcesso() {
   const [detectedPeople, setDetectedPeople] = useState<string[]>([]);
+  const [peopleCount, setPeopleCount] = useState<number>(0);
+  const [hasPresence, setHasPresence] = useState<boolean>(false);
   const [lastRfid, setLastRfid] = useState("");
   const [accessMessage, setAccessMessage] = useState("");
   const [chartData, setChartData] = useState<AccessData[]>([]);
@@ -26,9 +35,16 @@ export function ControleAcesso() {
   useEffect(() => {
     async function fetchEnvironment() {
       try {
-        const response = await axios.get("http://127.0.0.1:8000/environment/");
-        setDetectedPeople(response.data.detected_people || []);
-        setLastRfid(response.data.last_rfid || "");
+        const response = await axios.get<StatusResponse>(
+          "http://127.0.0.1:8000/api/status/"
+        );
+
+        const data = response.data;
+
+        setDetectedPeople(data.detected_people || []);
+        setPeopleCount(data.people_count ?? data.detected_people?.length ?? 0);
+        setHasPresence(Boolean(data.has_presence));
+        setLastRfid(data.last_rfid || "");
 
         // Atualiza gráfico (histórico da quantidade de pessoas)
         const now = new Date();
@@ -36,18 +52,27 @@ export function ControleAcesso() {
           const updated = [
             ...prev,
             {
-              time: `${now.getHours()}:${now.getMinutes().toString().padStart(2, "0")}`,
-              peopleCount: response.data.detected_people?.length || 0,
+              time: `${now
+                .getHours()
+                .toString()
+                .padStart(2, "0")}:${now
+                .getMinutes()
+                .toString()
+                .padStart(2, "0")}`,
+              peopleCount: data.people_count ?? data.detected_people?.length ?? 0,
             },
           ];
           return updated.slice(-10); // mantém os últimos 10 registros
         });
 
         // Valida automaticamente o RFID, se houver
-        if (response.data.last_rfid) {
-          const rfidResp = await axios.post("http://127.0.0.1:8000/rfid_validation/", {
-            rfid: response.data.last_rfid,
-          });
+        if (data.last_rfid) {
+          const rfidResp = await axios.post(
+            "http://127.0.0.1:8000/rfid_validation/",
+            {
+              rfid: data.last_rfid,
+            }
+          );
           setAccessMessage(rfidResp.data.message);
         }
       } catch (error) {
@@ -69,7 +94,13 @@ export function ControleAcesso() {
         <div className={styles.card}>
           <span className={styles.icon}></span>
           <h3>Pessoas Detectadas</h3>
-          <p>{detectedPeople.length}</p>
+          <p>{peopleCount}</p>
+        </div>
+
+        <div className={styles.card}>
+          <span className={styles.icon}></span>
+          <h3>Presença</h3>
+          <p>{hasPresence ? "Sim" : "Não"}</p>
         </div>
 
         <div className={styles.card}>
@@ -80,8 +111,10 @@ export function ControleAcesso() {
 
         <div className={styles.card}>
           <span className={styles.icon}></span>
-          <h3>Nome da pessoa    </h3>
-          <p className={styles.message}>{accessMessage || "Aguardando leitura..."}</p>
+          <h3>Nome da pessoa</h3>
+          <p className={styles.message}>
+            {accessMessage || "Aguardando leitura..."}
+          </p>
         </div>
       </div>
 
@@ -111,7 +144,11 @@ export function ControleAcesso() {
             <YAxis />
             <Tooltip />
             <Legend />
-            <Bar dataKey="peopleCount" name="Pessoas Detectadas" fill="#007BC0" />
+            <Bar
+              dataKey="peopleCount"
+              name="Pessoas Detectadas"
+              fill="#007BC0"
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>

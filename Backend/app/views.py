@@ -37,7 +37,7 @@ class ESP32StatusProxyView(APIView):
         env = Environment.objects.first() or Environment.objects.create()
 
         # Buscar os dados do ESP32
-        esp32_url = "http://192.168.4.1/status"  # A URL do ESP32
+        esp32_url = "http://192.168.234.86/status"  # A URL do ESP32
         try:
             response = requests.get(esp32_url)
             response.raise_for_status()

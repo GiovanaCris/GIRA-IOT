@@ -29,7 +29,7 @@ const char* staSsid     = "AAPM";
 const char* staPassword = "";
 
 // ================== BACKEND LOCAL (SE ESTIVER ACESSÍVEL PELA MESMA REDE) ==================
-const char* BACKEND_URL = "http://192.168.4.2/api/people-detection/";
+const char* BACKEND_URL = "http://192.168.234.48:8000/api/people-detection/";
 
 // ================== GOOGLE APPS SCRIPT / SHEETS ==================
 const char* gs_host = "script.google.com";

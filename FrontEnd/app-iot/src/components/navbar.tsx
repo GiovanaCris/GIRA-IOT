@@ -12,7 +12,7 @@ export function Navbar() {
                     <Link to="ambiente" className={nav.link}>Ambientes</Link>
                 </li>
                 <li>
-                    <Link to="historico" className={nav.link}>Históricos</Link>
+                    <Link to="controle-acesso" className={nav.link}>Histórico</Link>
                 </li>
             </ul>
         </nav>

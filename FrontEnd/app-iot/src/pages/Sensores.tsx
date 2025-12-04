@@ -22,11 +22,15 @@ export function Sensores() {
   const [data, setData] = useState<SensorData[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // estado da luz
+  const [isLightOn, setIsLightOn] = useState(false);
+  const [lightLoading, setLightLoading] = useState(false);
+  const [lightError, setLightError] = useState<string | null>(null);
+
   useEffect(() => {
     async function fetchEnvironment() {
       try {
-        const resp = await axios.get("http://127.0.0.1:8000/api/environment/");
-
+        const resp = await axios.get("http://127.0.0.1:8000/api/status/");
         // Se o backend retornar um objeto único, transformamos em array
         // Se já retornar um array de pontos, usamos direto.
         let incoming: SensorData[] = [];
@@ -43,7 +47,12 @@ export function Sensores() {
           const now = new Date();
           incoming = [
             {
-              time: resp.data.timestamp ?? `${now.getHours()}:${now.getMinutes().toString().padStart(2,"0")}`,
+              time:
+                resp.data.timestamp ??
+                `${now.getHours()}:${now
+                  .getMinutes()
+                  .toString()
+                  .padStart(2, "0")}`,
               temperature: Number(resp.data.temperature ?? 0),
               humidity: Number(resp.data.humidity ?? 0),
             },
@@ -67,7 +76,30 @@ export function Sensores() {
     return () => clearInterval(interval);
   }, []);
 
-  if (loading) return <h2 className={styles.loading}>Carregando dados do sensor...</h2>;
+  // função pra ligar/desligar luz
+  const handleToggleLight = async () => {
+    try {
+      setLightLoading(true);
+      setLightError(null);
+
+      const nextState = !isLightOn;
+      const onOff = nextState ? "on" : "off";
+
+      await axios.get("http://192.168.234.86/luz", {
+        params: { on_off: onOff },
+      });
+
+      setIsLightOn(nextState);
+    } catch (error) {
+      console.error("Erro ao alterar estado da luz:", error);
+      setLightError("Não foi possível alterar o estado da luz.");
+    } finally {
+      setLightLoading(false);
+    }
+  };
+
+  if (loading)
+    return <h2 className={styles.loading}>Carregando dados do sensor...</h2>;
 
   // pega o último ponto de forma segura
   const last = data.length > 0 ? data[data.length - 1] : null;
@@ -88,6 +120,24 @@ export function Sensores() {
           <h3>Umidade Atual</h3>
           <p>{last ? `${last.humidity.toFixed(1)} %` : "--"}</p>
         </div>
+
+        {/* Card de controle da luz */}
+        <div className={styles.card}>
+          <span className={styles.icon}>💡</span>
+          <h3>Controle da Luz</h3>
+          <button
+            className={styles.lightButton}
+            onClick={handleToggleLight}
+            disabled={lightLoading}
+          >
+            {lightLoading
+              ? "Enviando..."
+              : isLightOn
+              ? "Desligar luz"
+              : "Ligar luz"}
+          </button>
+          {lightError && <p className={styles.error}>{lightError}</p>}
+        </div>
       </div>
 
       <div className={styles.chart}>
@@ -98,8 +148,20 @@ export function Sensores() {
             <YAxis />
             <Tooltip />
             <Legend />
-            <Line type="monotone" dataKey="temperature" name="Temperatura (°C)" stroke="#FF7300" dot={{ r: 4 }} />
-            <Line type="monotone" dataKey="humidity" name="Umidade (%)" stroke="#007BC0" dot={{ r: 4 }} />
+            <Line
+              type="monotone"
+              dataKey="temperature"
+              name="Temperatura (°C)"
+              stroke="#FF7300"
+              dot={{ r: 4 }}
+            />
+            <Line
+              type="monotone"
+              dataKey="humidity"
+              name="Umidade (%)"
+              stroke="#007BC0"
+              dot={{ r: 4 }}
+            />
           </LineChart>
         </ResponsiveContainer>
       </div>
