@@ -53,7 +53,7 @@ export function Home() {
                             <img src={circulos} alt='Circulos de design' className={buttonHome.img_circle}></img>
                         </div>
                         <h2>
-                            CONHEÇA UM POUCO <br /> SOBRE A TRACTIUM
+                            CONHEÇA UM POUCO <br /> SOBRE o GIRA
                         </h2>
                     </div>
 
